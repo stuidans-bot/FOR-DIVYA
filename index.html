@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Divya ✨ | Bon Voyage to Georgia</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display, Dancing Script, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            script: ['"Dancing Script"', 'cursive'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            midnight: '#070914',
+            twilight: '#10152e',
+            champagne: '#f3d58d',
+            gold: '#d4af37',
+            rosegold: '#f4b6c2',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       BASE THEME & CUSTOM PROPERTIES
+       ===================================================================== */
+    :root {
+      --bg-deep: #070914;
+      --bg-mid: #10152e;
+      --champagne: #f3d58d;
+      --gold: #d4af37;
+      --rosegold: #f4b6c2;
+      --glass-bg: rgba(18, 23, 46, 0.56);
+      --glass-border: rgba(243, 213, 141, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
+      background: radial-gradient(circle at 20% 10%, #1a153a 0%, #0d1126 42%, #060812 100%);
+      color: #f8f5ef;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070914;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #d4af37, #f4b6c2);
+      border-radius: 9999px;
+    }
+
+    /* =====================================================================
+       BACKGROUND LAYERS: CANVASES & FLOATING BOKEH ORBS
+       ===================================================================== */
+    #starCanvas,
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #starCanvas {
+      z-index: 0;
+    }
+
+    #fxCanvas {
+      z-index: 60;
+    }
+
+    .bokeh-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(80px);
+      opacity: 0.22;
+      pointer-events: none;
+      z-index: 1;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrb {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      50% {
+        transform: translate3d(35px, -45px, 0) scale(1.12);
+      }
+      100% {
+        transform: translate3d(-30px, 35px, 0) scale(0.95);
+      }
+    }
+
+    /* =====================================================================
+       GLASSMORPHISM & SHIMMERING GOLD TEXT
+       ===================================================================== */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .gold-shimmer-text {
+      background: linear-gradient(
+        110deg,
+        #e5c16c 0%,
+        #fff4d2 22%,
+        #f4b6c2 46%,
+        #d4af37 68%,
+        #fff5d6 86%,
+        #e5c16c 100%
+      );
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmerText 5.5s linear infinite;
+    }
+
+    @keyframes shimmerText {
+      to {
+        background-position: 240% center;
+      }
+    }
+
+    /* Pulsing Shimmer CTA Button */
+    .btn-luxury {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #d4af37 0%, #f3d58d 45%, #f4b6c2 100%);
+      color: #0b0e1e;
+      font-weight: 700;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      box-shadow: 0 10px 35px rgba(212, 175, 55, 0.35);
+    }
+
+    .btn-luxury::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -120%;
+      width: 65%;
+      height: 200%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.65),
+        transparent
+      );
+      transform: skewX(-24deg);
+      animation: buttonSheen 3.2s ease-in-out infinite;
+    }
+
+    .btn-luxury:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 16px 45px rgba(243, 213, 141, 0.5);
+    }
+
+    .btn-luxury:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    @keyframes buttonSheen {
+      0% {
+        left: -120%;
+      }
+      45%,
+      100% {
+        left: 150%;
+      }
+    }
+
+    /* =====================================================================
+       STAGE 1: CINEMATIC SPLIT CURTAIN ENTRY
+       ===================================================================== */
+    #entryOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+
+    .curtain-panel {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.5%;
+      background: radial-gradient(circle at center, #181a3d 0%, #090b1a 85%);
+      transition: transform 1.25s cubic-bezier(0.77, 0, 0.175, 1);
+      z-index: 1;
+    }
+
+    .curtain-left {
+      left: 0;
+      border-right: 1px solid rgba(243, 213, 141, 0.2);
+    }
+
+    .curtain-right {
+      right: 0;
+      border-left: 1px solid rgba(243, 213, 141, 0.2);
+    }
+
+    #entryOverlay.opened .curtain-left {
+      transform: translateX(-105%);
+    }
+
+    #entryOverlay.opened .curtain-right {
+      transform: translateX(105%);
+    }
+
+    #entryCard {
+      position: relative;
+      z-index: 5;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
+      animation: gentleFloat 4.8s ease-in-out infinite;
+    }
+
+    #entryOverlay.opened #entryCard {
+      transform: scale(1.18) translateY(-24px);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #entryOverlay.hidden-completely {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @keyframes gentleFloat {
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    /* =====================================================================
+       STAGE 2: KINETIC TYPOGRAPHY & FLOATING BADGES
+       ===================================================================== */
+    .kinetic-char {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(38px) rotateX(-55deg) scale(0.85);
+      filter: blur(8px);
+      transition:
+        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.75s ease;
+    }
+
+    .kinetic-char.revealed {
+      opacity: 1;
+      transform: translateY(0) rotateX(0deg) scale(1);
+      filter: blur(0px);
+    }
+
+    .pill-float {
+      animation: pillBob 4s ease-in-out infinite;
+    }
+    .pill-float:nth-child(2) {
+      animation-delay: 0.7s;
+    }
+    .pill-float:nth-child(3) {
+      animation-delay: 1.4s;
+    }
+
+    @keyframes pillBob {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    /* =====================================================================
+       SCROLL REVEAL ANIMATIONS (IntersectionObserver)
+       ===================================================================== */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(42px) scale(0.97);
+      filter: blur(8px);
+      transition:
+        opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.95s ease;
+    }
+
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    /* =====================================================================
+       STAGE 3: FLIGHT PATH SVG & 3D TILT BOARDING PASS
+       ===================================================================== */
+    .flight-dash {
+      stroke-dasharray: 8 8;
+      animation: dashFlow 22s linear infinite;
+    }
+
+    @keyframes dashFlow {
+      to {
+        stroke-dashoffset: -360;
+      }
+    }
+
+    .plane-glow {
+      filter: drop-shadow(0 0 10px rgba(243, 213, 141, 0.95));
+    }
+
+    .boarding-pass-wrap {
+      perspective: 1200px;
+    }
+
+    .boarding-pass-card {
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease-out, box-shadow 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .boarding-pass-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        circle at var(--glare-x, 50%) var(--glare-y, 50%),
+        rgba(255, 245, 214, 0.16),
+        transparent 55%
+      );
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .boarding-pass-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Ticket notches */
+    .ticket-notch-left,
+    .ticket-notch-right {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #090c1c;
+      border: 1px solid rgba(243, 213, 141, 0.24);
+      z-index: 4;
+    }
+
+    /* =====================================================================
+       STAGE 4: ANIMATED GLOWING BORDER LETTER CARD
+       ===================================================================== */
+    .letter-border-wrap {
+      position: relative;
+      padding: 2px;
+      border-radius: 1.75rem;
+      overflow: hidden;
+      background: rgba(243, 213, 141, 0.15);
+    }
+
+    .letter-border-wrap::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        #d4af37 60deg,
+        #f4b6c2 120deg,
+        transparent 180deg,
+        #f3d58d 250deg,
+        transparent 320deg
+      );
+      animation: rotateBorder 9s linear infinite;
+      z-index: 0;
+    }
+
+    .letter-inner {
+      position: relative;
+      z-index: 1;
+      border-radius: calc(1.75rem - 2px);
+      background: linear-gradient(160deg, rgba(16, 21, 46, 0.94), rgba(10, 13, 28, 0.96));
+      backdrop-filter: blur(20px);
+    }
+
+    @keyframes rotateBorder {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .letter-line {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .letter-line.show-line {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =====================================================================
+       STAGE 5: 3D FLIP CARDS
+       ===================================================================== */
+    .flip-card {
+      perspective: 1100px;
+      height: 270px;
+      cursor: pointer;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+
+    @media (hover: hover) {
+      .flip-card:hover .flip-card-inner {
+        transform: rotateY(180deg);
+      }
+    }
+
+    .flip-card.is-flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.5rem;
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(145deg, rgba(35, 25, 62, 0.92), rgba(16, 20, 44, 0.95));
+      border: 1px solid rgba(244, 182, 194, 0.45);
+    }
+
+    /* =====================================================================
+       STAGE 6: INTERACTIVE BIRTHDAY CAKE & CANDLES
+       ===================================================================== */
+    .cake-stage {
+      position: relative;
+      width: 240px;
+      height: 220px;
+      margin: 0 auto;
+    }
+
+    .flame {
+      transform-origin: center bottom;
+      animation: flameFlicker 0.85s ease-in-out infinite alternate;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .flame-delay-1 {
+      animation-delay: 0.15s;
+    }
+    .flame-delay-2 {
+      animation-delay: 0.35s;
+    }
+
+    @keyframes flameFlicker {
+      0% {
+        transform: scale(1) rotate(-2deg);
+        filter: drop-shadow(0 0 10px rgba(255, 205, 86, 0.95));
+      }
+      50% {
+        transform: scale(1.08, 0.94) rotate(2.5deg);
+        filter: drop-shadow(0 0 16px rgba(255, 164, 71, 1));
+      }
+      100% {
+        transform: scale(0.96, 1.07) rotate(-1.5deg);
+        filter: drop-shadow(0 0 12px rgba(255, 224, 130, 0.95));
+      }
+    }
+
+    .candles-out .flame {
+      opacity: 0;
+      transform: scale(0.1) translateY(8px);
+      animation: none;
+    }
+
+    .smoke-wisp {
+      opacity: 0;
+      transform: translateY(0) scale(0.6);
+    }
+
+    .candles-out .smoke-wisp {
+      animation: riseSmoke 2.2s ease-out forwards;
+    }
+
+    @keyframes riseSmoke {
+      0% {
+        opacity: 0;
+        transform: translateY(6px) scale(0.6);
+      }
+      25% {
+        opacity: 0.65;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-48px) translateX(8px) scale(1.8);
+      }
+    }
+
+    /* =====================================================================
+       FLOATING AUDIO BUTTON
+       ===================================================================== */
+    .audio-pulse {
+      animation: ringPulse 2.4s ease-out infinite;
+    }
+
+    @keyframes ringPulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(243, 213, 141, 0.45);
+      }
+      70% {
+        box-shadow: 0 0 0 14px rgba(243, 213, 141, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(243, 213, 141, 0);
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-champagne/30 selection:text-champagne">
+  <!-- Background Starry Sky Canvas -->
+  <canvas id="starCanvas" aria-hidden="true"></canvas>
+
+  <!-- Ambient Bokeh Orbs -->
+  <div class="bokeh-orb w-72 h-72 bg-amber-300/40 top-10 -left-16"></div>
+  <div class="bokeh-orb w-80 h-80 bg-rose-400/30 top-1/2 -right-24" style="animation-delay: -5s;"></div>
+  <div class="bokeh-orb w-96 h-96 bg-indigo-500/35 bottom-0 left-1/4" style="animation-delay: -9s;"></div>
+
+  <!-- Foreground Fireworks, Confetti & Sparkle Trail Canvas -->
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Music Box Toggle Button -->
+  <button
+    id="audioToggleBtn"
+    type="button"
+    aria-label="Toggle Birthday Music Box"
+    class="fixed top-4 right-4 sm:top-6 sm:right-6 z-40 hidden items-center gap-2 px-4 py-2.5 rounded-full glass-card text-xs sm:text-sm font-medium text-champagne hover:border-champagne/60 transition-all duration-300 shadow-lg"
+  >
+    <span id="audioIcon" class="text-base">🎵</span>
+    <span id="audioLabel" class="hidden sm:inline">Music On</span>
+  </button>
+
+  <!-- =====================================================================
+       STAGE 1: INTERACTIVE ENTRY CURTAIN
+       ===================================================================== -->
+  <div id="entryOverlay" role="dialog" aria-modal="true" aria-label="Birthday Surprise Invitation">
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
+
+    <div
+      id="entryCard"
+      class="w-[90%] max-w-md mx-auto p-7 sm:p-9 rounded-3xl glass-card text-center border border-champagne/35"
+    >
+      <!-- Wax Seal / Boarding Emblem SVG -->
+      <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-gradient-to-br from-champagne/25 to-rosegold/25 border border-champagne/50 flex items-center justify-center shadow-inner">
+        <svg class="w-8 h-8 text-champagne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.2 4.9 5.3.6-4 3.6 1.1 5.3L12 14.8 7.4 17.4l1.1-5.3-4-3.6 5.3-.6L12 3z" />
+        </svg>
+      </div>
+
+      <p class="text-[11px] sm:text-xs uppercase tracking-[0.32em] text-rosegold font-semibold mb-2">
+        November 30 • Special Delivery
+      </p>
+      <h1 class="font-serif text-3xl sm:text-4xl font-bold gold-shimmer-text leading-tight mb-3">
+        A Birthday Surprise for Divya ✨
+      </h1>
+      <p class="text-sm sm:text-base text-slate-300/90 leading-relaxed mb-7">
+        For my absolute favourite homegirl — before you pack your bags and take over Georgia.
+      </p>
+
+      <button
+        id="openSurpriseBtn"
+        type="button"
+        class="btn-luxury w-full sm:w-auto px-8 py-4 rounded-full text-sm sm:text-base tracking-wide inline-flex items-center justify-center gap-2.5 cursor-pointer"
+      >
+        <span>Open Your Surprise</span>
+        <span class="text-lg">✨</span>
+      </button>
+
+      <p class="mt-5 text-[11px] text-slate-400/80 tracking-wide">
+        Tap to enter &amp; turn up the magic
+      </p>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MAIN EXPERIENCE CONTENT
+       ===================================================================== -->
+  <main id="mainContent" class="relative z-10 opacity-0 transition-opacity duration-1000">
+    <!-- ===================================================================
+         STAGE 2: HERO SECTION WITH KINETIC TYPOGRAPHY
+         =================================================================== -->
+    <section
+      id="heroSection"
+      class="min-h-screen flex flex-col items-center justify-center px-5 sm:px-8 pt-20 pb-16 text-center relative"
+    >
+      <!-- Floating Glowing Badges -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 mb-8">
+        <span class="pill-float px-4 py-1.5 rounded-full glass-card text-xs sm:text-sm font-medium text-champagne border border-champagne/30">
+          Nov 30 • Birthday Queen
+        </span>
+        <span class="pill-float px-4 py-1.5 rounded-full glass-card text-xs sm:text-sm font-medium text-rosegold border border-rosegold/35">
+          Favourite Homegirl 👑
+        </span>
+        <span class="pill-float px-4 py-1.5 rounded-full glass-card text-xs sm:text-sm font-medium text-indigo-100 border border-indigo-300/30">
+          Next Stop: Georgia 🇬🇪
+        </span>
+      </div>
+
+      <!-- Kinetic Headline -->
+      <p class="font-script text-2xl sm:text-4xl text-rosegold mb-3 tracking-wide">
+        Celebrating someone truly one of a kind
+      </p>
+
+      <h1
+        id="kineticHeadline"
+        class="font-serif text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight leading-[1.08] mb-6 max-w-4xl"
+        aria-label="Happy Birthday, Divya!"
+      >
+        <!-- Populated dynamically with animated spans -->
+      </h1>
+
+      <p class="max-w-2xl mx-auto text-base sm:text-lg text-slate-300/90 leading-relaxed mb-10">
+        Another iconic year around the sun, and a brand-new adventure waiting in the heart of the Caucasus. Tonight we celebrate <span class="text-champagne font-semibold">you</span>.
+      </p>
+
+      <!-- Hero Actions -->
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a
+          href="#journeySection"
+          class="btn-luxury px-7 py-3.5 rounded-full text-sm sm:text-base inline-flex items-center gap-2"
+        >
+          <span>Begin the Journey</span>
+          <span>↓</span>
+        </a>
+        <button
+          type="button"
+          onclick="launchFireworksBurst(4)"
+          class="px-6 py-3.5 rounded-full glass-card text-sm sm:text-base font-medium text-champagne hover:bg-champagne/10 border border-champagne/30 transition-all duration-300 cursor-pointer"
+        >
+          Pop Champagne Fireworks 🎆
+        </button>
+      </div>
+
+      <!-- Subtle Scroll Cue -->
+      <div class="mt-14 flex flex-col items-center gap-2 text-slate-400/70 text-xs tracking-widest uppercase">
+        <span>Scroll to explore</span>
+        <div class="w-5 h-8 rounded-full border border-champagne/40 flex justify-center p-1">
+          <div class="w-1 h-2 bg-champagne rounded-full animate-bounce"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         STAGE 3: ANIMATED JOURNEY TO GEORGIA & 3D BOARDING PASS
+         =================================================================== -->
+    <section id="journeySection" class="py-20 sm:py-28 px-5 sm:px-8 max-w-5xl mx-auto">
+      <div class="reveal-section text-center mb-12">
+        <p class="text-xs uppercase tracking-[0.3em] text-rosegold font-semibold mb-2">
+          Bon Voyage • New Chapter
+        </p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold gold-shimmer-text mb-4">
+          Cleared for Takeoff to Georgia 🇬🇪
+        </h2>
+        <p class="text-slate-300/85 max-w-xl mx-auto text-sm sm:text-base">
+          From birthday candles tonight to the snowy peaks of the Caucasus and the cobblestone charm of Tbilisi — your VIP pass is officially stamped.
+        </p>
+      </div>
+
+      <!-- Animated SVG Flight Path to Stylized Caucasus Mountains -->
+      <div class="reveal-section glass-card rounded-3xl p-5 sm:p-8 mb-12 overflow-hidden">
+        <svg
+          viewBox="0 0 800 230"
+          class="w-full h-auto"
+          role="img"
+          aria-label="Animated flight path from Home to Georgia Caucasus Mountains"
+        >
+          <defs>
+            <linearGradient id="flightGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#f4b6c2" />
+              <stop offset="50%" stop-color="#f3d58d" />
+              <stop offset="100%" stop-color="#fff4d2" />
+            </linearGradient>
+            <linearGradient id="mtnGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#3a3366" />
+              <stop offset="100%" stop-color="#111630" />
+            </linearGradient>
+            <linearGradient id="mtnGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#514685" />
+              <stop offset="100%" stop-color="#161d3d" />
+            </linearGradient>
+            <path id="flightArc" d="M 85 178 Q 395 10 685 135" fill="none" />
+          </defs>
+
+          <!-- Stylized Caucasus Mountains on the right -->
+          <polygon points="520,205 615,88 710,205" fill="url(#mtnGrad1)" opacity="0.85" />
+          <polygon points="595,205 685,68 785,205" fill="url(#mtnGrad2)" />
+          <!-- Snow Caps -->
+          <polygon points="615,88 593,116 610,111 621,120 636,113" fill="#fff7e6" opacity="0.82" />
+          <polygon points="685,68 660,104 679,98 693,109 711,103" fill="#fff7e6" opacity="0.92" />
+
+          <!-- Subtle Horizon Glow -->
+          <line x1="40" y1="205" x2="760" y2="205" stroke="rgba(243,213,141,0.22)" stroke-width="1.5" />
+
+          <!-- Dashed Flight Path -->
+          <use href="#flightArc" stroke="url(#flightGrad)" stroke-width="2.5" class="flight-dash" />
+
+          <!-- Origin Pin -->
+          <circle cx="85" cy="178" r="7" fill="#f4b6c2" />
+          <circle cx="85" cy="178" r="14" fill="none" stroke="#f4b6c2" stroke-opacity="0.45" stroke-width="2">
+            <animate attributeName="r" values="8;18;8" dur="2.6s" repeatCount="indefinite" />
+            <animate attributeName="stroke-opacity" values="0.7;0;0.7" dur="2.6s" repeatCount="indefinite" />
+          </circle>
+          <text x="85" y="200" text-anchor="middle" fill="#f4b6c2" font-size="12" font-weight="600" letter-spacing="2">
+            HOME
+          </text>
+
+          <!-- Destination Pin (Georgia) -->
+          <circle cx="685" cy="135" r="7" fill="#f3d58d" />
+          <circle cx="685" cy="135" r="16" fill="none" stroke="#f3d58d" stroke-opacity="0.55" stroke-width="2">
+            <animate attributeName="r" values="9;22;9" dur="2.2s" repeatCount="indefinite" />
+            <animate attributeName="stroke-opacity" values="0.8;0;0.8" dur="2.2s" repeatCount="indefinite" />
+          </circle>
+          <text x="685" y="162" text-anchor="middle" fill="#f3d58d" font-size="13" font-weight="700" letter-spacing="2">
+            GEORGIA 🇬🇪
+          </text>
+
+          <!-- Animated Glowing Airplane -->
+          <g class="plane-glow">
+            <path
+              d="M -14 -4 L 12 0 L -14 4 L -8 0 Z M -4 -12 L 4 0 L -4 12 L -1 0 Z"
+              fill="#fff5d6"
+              stroke="#d4af37"
+              stroke-width="0.8"
+            >
+              <animateMotion dur="6.5s" repeatCount="indefinite" rotate="auto">
+                <mpath href="#flightArc" />
+              </animateMotion>
+            </path>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Interactive 3D Hover / Tap-Tilt Luxury Boarding Pass -->
+      <div class="reveal-section boarding-pass-wrap max-w-3xl mx-auto">
+        <div
+          id="boardingPass"
+          class="boarding-pass-card glass-card rounded-3xl border border-champagne/40 shadow-2xl"
+        >
+          <!-- Top Gold Header Strip -->
+          <div class="bg-gradient-to-r from-amber-500/20 via-champagne/25 to-rosegold/20 px-6 sm:px-8 py-4 border-b border-champagne/25 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="text-xl">✈️</span>
+              <span class="font-serif font-bold tracking-wider text-champagne text-sm sm:text-base">
+                ROYAL HOMEGIRL AIRLINES
+              </span>
+            </div>
+            <span class="text-[11px] sm:text-xs uppercase tracking-[0.25em] text-rosegold font-semibold">
+              First Class • Birthday Edition
+            </span>
+          </div>
+
+          <!-- Boarding Pass Body -->
+          <div class="grid grid-cols-1 md:grid-cols-12 relative">
+            <!-- Left Main Info -->
+            <div class="md:col-span-8 p-6 sm:p-8 md:border-r md:border-dashed border-champagne/30">
+              <div class="flex items-center justify-between mb-6">
+                <div>
+                  <p class="text-[11px] uppercase tracking-[0.2em] text-slate-400">From</p>
+                  <p class="font-serif text-2xl sm:text-3xl font-bold text-white">HOME</p>
+                  <p class="text-xs text-slate-400">Birthday Eve</p>
+                </div>
+                <div class="flex-1 flex items-center justify-center px-3">
+                  <div class="h-px flex-1 bg-gradient-to-r from-transparent via-champagne/60 to-transparent"></div>
+                  <span class="mx-2 text-champagne text-lg">✈</span>
+                  <div class="h-px flex-1 bg-gradient-to-r from-transparent via-champagne/60 to-transparent"></div>
+                </div>
+                <div class="text-right">
+                  <p class="text-[11px] uppercase tracking-[0.2em] text-slate-400">Destination</p>
+                  <p class="font-serif text-2xl sm:text-3xl font-bold gold-shimmer-text">GEORGIA</p>
+                  <p class="text-xs text-rosegold">New Chapter 🇬🇪</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4 sm:gap-6 pt-4 border-t border-white/10">
+                <div>
+                  <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-slate-400 mb-1">
+                    Passenger
+                  </p>
+                  <p class="font-semibold text-sm sm:text-base text-champagne">
+                    DIVYA
+                  </p>
+                  <p class="text-xs text-slate-300/80">(Favourite Homegirl)</p>
+                </div>
+                <div>
+                  <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-slate-400 mb-1">
+                    Date
+                  </p>
+                  <p class="font-semibold text-sm sm:text-base text-white">
+                    NOVEMBER 30
+                  </p>
+                  <p class="text-xs text-slate-300/80">Queen's Day</p>
+                </div>
+                <div>
+                  <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-slate-400 mb-1">
+                    Seat
+                  </p>
+                  <p class="font-semibold text-sm sm:text-base text-white">
+                    VIP 1A
+                  </p>
+                </div>
+                <div>
+                  <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-slate-400 mb-1">
+                    Boarding Status
+                  </p>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-400/15 border border-emerald-400/40 text-emerald-300 text-xs font-semibold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    READY TO CONQUER
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Stub -->
+            <div class="md:col-span-4 p-6 sm:p-7 flex flex-col items-center justify-between bg-white/[0.02] border-t md:border-t-0 border-dashed border-champagne/30">
+              <div class="text-center mb-4">
+                <p class="text-[10px] uppercase tracking-[0.24em] text-slate-400 mb-1">Gate</p>
+                <p class="font-serif text-3xl font-bold text-champagne">NOV 30</p>
+              </div>
+
+              <!-- Stylized Decorative Barcode SVG -->
+              <svg class="w-40 h-14 text-champagne/80 my-2" viewBox="0 0 180 54" fill="currentColor" aria-hidden="true">
+                <rect x="4" y="4" width="4" height="46" />
+                <rect x="11" y="4" width="2" height="46" />
+                <rect x="17" y="4" width="6" height="46" />
+                <rect x="27" y="4" width="2" height="46" />
+                <rect x="33" y="4" width="4" height="46" />
+                <rect x="42" y="4" width="7" height="46" />
+                <rect x="53" y="4" width="2" height="46" />
+                <rect x="59" y="4" width="5" height="46" />
+                <rect x="68" y="4" width="2" height="46" />
+                <rect x="75" y="4" width="6" height="46" />
+                <rect x="85" y="4" width="3" height="46" />
+                <rect x="92" y="4" width="2" height="46" />
+                <rect x="98" y="4" width="7" height="46" />
+                <rect x="109" y="4" width="3" height="46" />
+                <rect x="116" y="4" width="2" height="46" />
+                <rect x="122" y="4" width="6" height="46" />
+                <rect x="132" y="4" width="4" height="46" />
+                <rect x="140" y="4" width="2" height="46" />
+                <rect x="146" y="4" width="7" height="46" />
+                <rect x="157" y="4" width="3" height="46" />
+                <rect x="164" y="4" width="5" height="46" />
+                <rect x="173" y="4" width="3" height="46" />
+              </svg>
+
+              <p class="text-[10px] tracking-[0.28em] text-slate-400 uppercase mt-2">
+                DVY-3011-GEO-VIP
+              </p>
+            </div>
+          </div>
+        </div>
+        <p class="text-center text-xs text-slate-400/75 mt-3">
+          Move your cursor or tilt-tap the pass for a 3D shimmer
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         STAGE 4: THE BIG HEARTFELT BIRTHDAY & FAREWELL LETTER
+         =================================================================== -->
+    <section id="letterSection" class="py-20 sm:py-28 px-5 sm:px-8 max-w-4xl mx-auto">
+      <div class="reveal-section letter-border-wrap shadow-2xl">
+        <div class="letter-inner p-7 sm:p-12 md:p-14">
+          <div class="text-center mb-8">
+            <span class="inline-block text-xs uppercase tracking-[0.32em] text-rosegold font-semibold mb-2">
+              From the Heart
+            </span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold gold-shimmer-text">
+              To My Favourite Homegirl, Divya
+            </h2>
+            <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-champagne to-transparent mx-auto mt-5"></div>
+          </div>
+
+          <!-- Big, Warm, Authentic Heartfelt Paragraph (Line-by-Line Animated Reveal) -->
+          <div id="letterBody" class="space-y-5 text-base sm:text-lg leading-[1.9] text-slate-200/95 font-light">
+            <p class="letter-line">
+              Happiest Birthday, <span class="text-champagne font-semibold">Divya</span>! Seriously, I don't even know where to start because having you in my life has honestly been one of the biggest blessings. You are not just a friend — you are my absolute, undisputed <span class="text-rosegold font-medium">favourite homegirl</span>, the one person whose energy can instantly flip any dull day into a core memory. It is so rare to find someone who is this real, this loyal, effortlessly hilarious, and genuinely iconic without even trying, and I feel ridiculously lucky to have you in my corner.
+            </p>
+            <p class="letter-line">
+              Seeing you pack your bags and get ready to fly off to <span class="text-champagne font-semibold">Georgia</span> right after your birthday definitely hits different — it’s bittersweet knowing you won't be right around the corner for random catch-ups and laughs, and I’m already going to miss your chaos way more than I’ll admit. At the exact same time, I could not be more proud or excited for you! This massive new chapter has your name written all over it, and Georgia honestly isn't even ready for the level of brilliance, warmth, and main-character energy you're about to bring.
+            </p>
+            <p class="letter-line">
+              As you step into a brand-new year of your life and a brand-new country, I’m wishing you breathtaking mornings facing the Caucasus mountains, cozy golden evenings wandering through the dreamy streets of Tbilisi, unforgettable adventures, endless success, and the kind of happiness that makes you stop and smile out of nowhere. Never forget how capable, loved, and appreciated you are. No matter how many miles, flights, or time zones sit between us, nothing changes — you will <span class="text-rosegold font-medium">always</span> be my number-one, favourite homegirl, and I am always just one call or text away, day or night. Go shine bright, conquer Georgia, and have the absolute best birthday ever!
+            </p>
+          </div>
+
+          <div class="letter-line mt-10 pt-6 border-t border-champagne/20 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <p class="text-xs uppercase tracking-[0.25em] text-slate-400 mb-1">Always cheering for you,</p>
+              <p class="font-script text-3xl sm:text-4xl text-champagne">
+                Your #1 Fan &amp; Bestie ✨
+              </p>
+            </div>
+            <div class="text-xs sm:text-sm text-rosegold/90 font-medium">
+              Nov 30 • Birthday &amp; Bon Voyage
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         STAGE 5: INTERACTIVE 3D FLIP CARDS — "FOR YOUR NEW CHAPTER"
+         =================================================================== -->
+    <section id="cardsSection" class="py-20 sm:py-28 px-5 sm:px-8 max-w-6xl mx-auto">
+      <div class="reveal-section text-center mb-12">
+        <p class="text-xs uppercase tracking-[0.3em] text-rosegold font-semibold mb-2">
+          Little Keepsakes
+        </p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold gold-shimmer-text mb-3">
+          For Your New Chapter
+        </h2>
+        <p class="text-slate-300/80 text-sm sm:text-base">
+          Hover or tap each card to reveal a secret note for Georgia ✨
+        </p>
+      </div>
+
+      <div class="reveal-section grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Card 1 -->
+        <div class="flip-card" tabindex="0" role="button" aria-label="Flip The Vibe Check card">
+          <div class="flip-card-inner">
+            <div class="flip-face glass-card p-6 flex flex-col items-center justify-center text-center border border-champagne/30">
+              <span class="text-4xl mb-4">👑</span>
+              <h3 class="font-serif text-xl font-bold text-champagne mb-2">The Vibe Check</h3>
+              <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Tap to flip</p>
+            </div>
+            <div class="flip-face flip-back p-6 flex flex-col items-center justify-center text-center">
+              <span class="text-2xl mb-3">✨</span>
+              <h4 class="font-serif text-lg font-bold text-rosegold mb-2">100% Iconic</h4>
+              <p class="text-sm text-slate-200 leading-relaxed">
+                Unmatched humor, top-tier loyalty, and the kind of warmth that makes every room brighter. Never dim that glow!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="flip-card" tabindex="0" role="button" aria-label="Flip Georgia Bucket List card">
+          <div class="flip-card-inner">
+            <div class="flip-face glass-card p-6 flex flex-col items-center justify-center text-center border border-champagne/30">
+              <span class="text-4xl mb-4">🏔️</span>
+              <h3 class="font-serif text-xl font-bold text-champagne mb-2">Georgia Bucket List</h3>
+              <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Tap to flip</p>
+            </div>
+            <div class="flip-face flip-back p-6 flex flex-col items-center justify-center text-center">
+              <span class="text-2xl mb-3">🇬🇪</span>
+              <h4 class="font-serif text-lg font-bold text-rosegold mb-2">Must-Do Vibes</h4>
+              <p class="text-sm text-slate-200 leading-relaxed">
+                Catch a sunset in Old Tbilisi, take a snowy Caucasus photo in Kazbegi, try hot Khachapuri, and send me all the pics!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="flip-card" tabindex="0" role="button" aria-label="Flip Homegirl Promise card">
+          <div class="flip-card-inner">
+            <div class="flip-face glass-card p-6 flex flex-col items-center justify-center text-center border border-champagne/30">
+              <span class="text-4xl mb-4">📱</span>
+              <h3 class="font-serif text-xl font-bold text-champagne mb-2">Homegirl Promise</h3>
+              <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Tap to flip</p>
+            </div>
+            <div class="flip-face flip-back p-6 flex flex-col items-center justify-center text-center">
+              <span class="text-2xl mb-3">💛</span>
+              <h4 class="font-serif text-lg font-bold text-rosegold mb-2">Zero Distance</h4>
+              <p class="text-sm text-slate-200 leading-relaxed">
+                Different time zones? Doesn't matter. Late-night rants, big wins, or random memes — I'm always one call away.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="flip-card" tabindex="0" role="button" aria-label="Flip Birthday Wish card">
+          <div class="flip-card-inner">
+            <div class="flip-face glass-card p-6 flex flex-col items-center justify-center text-center border border-champagne/30">
+              <span class="text-4xl mb-4">🥂</span>
+              <h3 class="font-serif text-xl font-bold text-champagne mb-2">Birthday Wish</h3>
+              <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Tap to flip</p>
+            </div>
+            <div class="flip-face flip-back p-6 flex flex-col items-center justify-center text-center">
+              <span class="text-2xl mb-3">🌟</span>
+              <h4 class="font-serif text-lg font-bold text-rosegold mb-2">To Your Best Year</h4>
+              <p class="text-sm text-slate-200 leading-relaxed">
+                May this year bring bold dreams, gentle peace, wild laughter, and everything your heart has been quietly wishing for.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         STAGE 6: INTERACTIVE BIRTHDAY CAKE & FIREWORKS FINALE
+         =================================================================== -->
+    <section id="finaleSection" class="py-20 sm:py-28 px-5 sm:px-8 max-w-3xl mx-auto text-center">
+      <div class="reveal-section glass-card rounded-3xl p-8 sm:p-12 border border-champagne/35">
+        <p class="text-xs uppercase tracking-[0.3em] text-rosegold font-semibold mb-2">
+          The Grand Finale
+        </p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold gold-shimmer-text mb-3">
+          Make a Birthday Wish, Divya
+        </h2>
+        <p class="text-slate-300/85 text-sm sm:text-base mb-8">
+          Close your eyes, think of your biggest dream for Georgia, and blow out the candles!
+        </p>
+
+        <!-- Stylish SVG Animated Birthday Cake -->
+        <div id="cakeContainer" class="cake-stage mb-6">
+          <svg viewBox="0 0 240 220" class="w-full h-full" role="img" aria-label="Animated Birthday Cake with Candles">
+            <defs>
+              <linearGradient id="cakeTier1" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#2b204d" />
+                <stop offset="50%" stop-color="#433075" />
+                <stop offset="100%" stop-color="#261c45" />
+              </linearGradient>
+              <linearGradient id="cakeTier2" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#3b265c" />
+                <stop offset="50%" stop-color="#5a3b82" />
+                <stop offset="100%" stop-color="#342152" />
+              </linearGradient>
+              <linearGradient id="icingGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#fff4d6" />
+                <stop offset="100%" stop-color="#f3d58d" />
+              </linearGradient>
+              <linearGradient id="flameGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                <stop offset="0%" stop-color="#ff8a3d" />
+                <stop offset="55%" stop-color="#ffd166" />
+                <stop offset="100%" stop-color="#fffbe6" />
+              </linearGradient>
+            </defs>
+
+            <!-- Plate / Glow Shadow -->
+            <ellipse cx="120" cy="198" rx="92" ry="12" fill="rgba(243,213,141,0.22)" />
+            <ellipse cx="120" cy="194" rx="84" ry="9" fill="#181c38" stroke="#f3d58d" stroke-opacity="0.45" stroke-width="1.5" />
+
+            <!-- Bottom Tier -->
+            <rect x="46" y="136" width="148" height="56" rx="12" fill="url(#cakeTier1)" stroke="rgba(243,213,141,0.35)" stroke-width="1.5" />
+            <!-- Gold Pearl Trim Bottom -->
+            <g fill="#f3d58d" opacity="0.85">
+              <circle cx="58" cy="184" r="3" />
+              <circle cx="74" cy="184" r="3" />
+              <circle cx="90" cy="184" r="3" />
+              <circle cx="106" cy="184" r="3" />
+              <circle cx="122" cy="184" r="3" />
+              <circle cx="138" cy="184" r="3" />
+              <circle cx="154" cy="184" r="3" />
+              <circle cx="170" cy="184" r="3" />
+              <circle cx="184" cy="184" r="3" />
+            </g>
+            <!-- Dripping Champagne Icing Bottom -->
+            <path
+              d="M 46 144 Q 56 162 68 148 Q 82 166 96 148 Q 110 165 124 148 Q 138 166 152 148 Q 166 164 178 148 Q 186 156 194 144 L 194 136 L 46 136 Z"
+              fill="url(#icingGrad)"
+            />
+
+            <!-- Top Tier -->
+            <rect x="68" y="88" width="104" height="48" rx="10" fill="url(#cakeTier2)" stroke="rgba(244,182,194,0.4)" stroke-width="1.5" />
+            <!-- Dripping Rose-Gold Icing Top -->
+            <path
+              d="M 68 95 Q 78 111 90 98 Q 102 114 114 98 Q 126 113 138 98 Q 150 112 162 98 Q 168 104 172 95 L 172 88 L 68 88 Z"
+              fill="#f4b6c2"
+            />
+
+            <!-- 3 Luxury Candles -->
+            <!-- Left Candle -->
+            <rect x="91" y="54" width="9" height="34" rx="3" fill="#fff4d6" />
+            <path d="M 91 62 L 100 58 M 91 72 L 100 68 M 91 82 L 100 78" stroke="#d4af37" stroke-width="1.5" />
+            <line x1="95.5" y1="54" x2="95.5" y2="49" stroke="#cbd5e1" stroke-width="1.5" />
+            <path class="flame" d="M 95.5 27 C 101 36 102 44 95.5 48 C 89 44 90 36 95.5 27 Z" fill="url(#flameGrad)" />
+            <path class="smoke-wisp" d="M 95.5 46 Q 90 35 97 24 Q 102 16 95 8" fill="none" stroke="#e2e8f0" stroke-width="2.2" stroke-linecap="round" />
+
+            <!-- Center Candle -->
+            <rect x="115.5" y="46" width="9" height="42" rx="3" fill="#f4b6c2" />
+            <path d="M 115.5 56 L 124.5 52 M 115.5 66 L 124.5 62 M 115.5 76 L 124.5 72" stroke="#fff4d6" stroke-width="1.5" />
+            <line x1="120" y1="46" x2="120" y2="41" stroke="#cbd5e1" stroke-width="1.5" />
+            <path class="flame flame-delay-1" d="M 120 18 C 126 28 127 36 120 40 C 113 36 114 28 120 18 Z" fill="url(#flameGrad)" />
+            <path class="smoke-wisp" d="M 120 38 Q 126 27 118 16 Q 114 8 122 2" fill="none" stroke="#e2e8f0" stroke-width="2.2" stroke-linecap="round" />
+
+            <!-- Right Candle -->
+            <rect x="140" y="54" width="9" height="34" rx="3" fill="#fff4d6" />
+            <path d="M 140 62 L 149 58 M 140 72 L 149 68 M 140 82 L 149 78" stroke="#d4af37" stroke-width="1.5" />
+            <line x1="144.5" y1="54" x2="144.5" y2="49" stroke="#cbd5e1" stroke-width="1.5" />
+            <path class="flame flame-delay-2" d="M 144.5 27 C 150 36 151 44 144.5 48 C 138 44 139 36 144.5 27 Z" fill="url(#flameGrad)" />
+            <path class="smoke-wisp" d="M 144.5 46 Q 150 34 142 24 Q 138 16 145 8" fill="none" stroke="#e2e8f0" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <!-- Glowing Wish Reveal Message -->
+        <div
+          id="wishMessage"
+          class="max-h-0 opacity-0 overflow-hidden transition-all duration-1000 ease-out"
+        >
+          <p class="font-script text-3xl sm:text-4xl gold-shimmer-text py-3">
+            May every single dream come true in Georgia, Divya! ✨
+          </p>
+        </div>
+
+        <!-- Interactive Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-3.5 mt-6">
+          <button
+            id="blowCandlesBtn"
+            type="button"
+            class="btn-luxury px-7 py-4 rounded-full text-sm sm:text-base inline-flex items-center gap-2 cursor-pointer"
+          >
+            <span>Make a Wish &amp; Blow Out Candles</span>
+            <span>🎂</span>
+          </button>
+
+          <button
+            id="moreFireworksBtn"
+            type="button"
+            class="px-6 py-4 rounded-full glass-card text-sm sm:text-base font-medium text-champagne hover:bg-champagne/10 border border-champagne/35 transition-all duration-300 cursor-pointer"
+          >
+            Launch More Fireworks 🎆
+          </button>
+        </div>
+      </div>
+
+      <!-- Footer Signature -->
+      <footer class="mt-16 pb-6 text-center text-xs sm:text-sm text-slate-400/75">
+        <p>Crafted with endless good vibes for <span class="text-champagne font-medium">Divya</span> • Happy Birthday &amp; Safe Travels to Georgia 🇬🇪✨</p>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    /* =====================================================================
+       1. BACKGROUND STARRY NIGHT SKY CANVAS
+       ===================================================================== */
+    const starCanvas = document.getElementById('starCanvas');
+    const starCtx = starCanvas.getContext('2d');
+    let stars = [];
+
+    function resizeStarCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      starCanvas.width = window.innerWidth * dpr;
+      starCanvas.height = window.innerHeight * dpr;
+      starCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      initStars();
+    }
+
+    function initStars() {
+      const count = Math.min(Math.floor((window.innerWidth * window.innerHeight) / 9500), 140);
+      stars = [];
+      for (let i = 0; i < count; i++) {
+        stars.push({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          r: Math.random() * 1.5 + 0.35,
+          alpha: Math.random() * 0.75 + 0.2,
+          speed: Math.random() * 0.015 + 0.004,
+          phase: Math.random() * Math.PI * 2,
+          tint: Math.random() > 0.72 ? '#f3d58d' : Math.random() > 0.5 ? '#f4b6c2' : '#ffffff',
+        });
+      }
+    }
+
+    function animateStars(time) {
+      starCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      for (const s of stars) {
+        const twinkle = 0.45 + 0.55 * Math.sin(time * 0.0015 * (s.speed * 100) + s.phase);
+        starCtx.globalAlpha = s.alpha * twinkle;
+        starCtx.fillStyle = s.tint;
+        starCtx.beginPath();
+        starCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        starCtx.fill();
+      }
+      starCtx.globalAlpha = 1;
+      requestAnimationFrame(animateStars);
+    }
+
+    /* =====================================================================
+       2. FOREGROUND FX CANVAS (FIREWORKS, CONFETTI, & SPARKLE TRAIL)
+       ===================================================================== */
+    const fxCanvas = document.getElementById('fxCanvas');
+    const fxCtx = fxCanvas.getContext('2d');
+    let particles = [];
+    let confettiPieces = [];
+    const luxuryColors = ['#f3d58d', '#d4af37', '#f4b6c2', '#fff6d6', '#a78bfa', '#60a5fa', '#fb7185'];
+
+    function resizeFxCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      fxCanvas.width = window.innerWidth * dpr;
+      fxCanvas.height = window.innerHeight * dpr;
+      fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    // Create a single firework explosion at (x, y)
+    function createFirework(x, y) {
+      const count = 48;
+      const baseColor = luxuryColors[Math.floor(Math.random() * luxuryColors.length)];
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+        const speed = Math.random() * 5.2 + 1.8;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          decay: Math.random() * 0.015 + 0.011,
+          size: Math.random() * 2.6 + 1.2,
+          color: Math.random() > 0.35 ? baseColor : '#fff7e0',
+          gravity: 0.055,
+        });
+      }
+    }
+
+    // Launch multiple staggered fireworks
+    function launchFireworksBurst(burstCount = 5) {
+      for (let i = 0; i < burstCount; i++) {
+        setTimeout(() => {
+          const x = window.innerWidth * (0.15 + Math.random() * 0.7);
+          const y = window.innerHeight * (0.15 + Math.random() * 0.45);
+          createFirework(x, y);
+        }, i * 260);
+      }
+    }
+
+    // Launch golden & rose-gold confetti rain
+    function launchConfetti(amount = 80) {
+      for (let i = 0; i < amount; i++) {
+        confettiPieces.push({
+          x: Math.random() * window.innerWidth,
+          y: -20 - Math.random() * 140,
+          w: Math.random() * 8 + 5,
+          h: Math.random() * 5 + 3,
+          vx: (Math.random() - 0.5) * 2.4,
+          vy: Math.random() * 2.8 + 1.8,
+          rot: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.16,
+          color: luxuryColors[Math.floor(Math.random() * luxuryColors.length)],
+          life: 1,
+        });
+      }
+    }
+
+    // Interactive mouse/touch sparkle trail
+    let lastSparkleTime = 0;
+    function spawnSparkle(x, y) {
+      const now = performance.now();
+      if (now - lastSparkleTime < 28) return;
+      lastSparkleTime = now;
+
+      particles.push({
+        x,
+        y,
+        vx: (Math.random() - 0.5) * 1.2,
+        vy: (Math.random() - 0.5) * 1.2 - 0.4,
+        life: 0.9,
+        decay: 0.032,
+        size: Math.random() * 2.2 + 0.9,
+        color: Math.random() > 0.4 ? '#f3d58d' : '#f4b6c2',
+        gravity: 0.015,
+      });
+    }
+
+    window.addEventListener('mousemove', (e) => spawnSparkle(e.clientX, e.clientY), { passive: true });
+    window.addEventListener(
+      'touchmove',
+      (e) => {
+        if (e.touches && e.touches[0]) {
+          spawnSparkle(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      },
+      { passive: true }
+    );
+
+    function animateFx() {
+      fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+      // Update & draw firework / sparkle particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.vx *= 0.985;
+        p.life -= p.decay;
+
+        if (p.life <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        fxCtx.globalAlpha = Math.max(p.life, 0);
+        fxCtx.fillStyle = p.color;
+        fxCtx.beginPath();
+        fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        fxCtx.fill();
+      }
+
+      // Update & draw confetti
+      for (let i = confettiPieces.length - 1; i >= 0; i--) {
+        const c = confettiPieces[i];
+        c.x += c.vx;
+        c.y += c.vy;
+        c.rot += c.rotSpeed;
+        c.vx += Math.sin(c.y * 0.02) * 0.03;
+
+        if (c.y > window.innerHeight + 30) {
+          confettiPieces.splice(i, 1);
+          continue;
+        }
+
+        fxCtx.save();
+        fxCtx.translate(c.x, c.y);
+        fxCtx.rotate(c.rot);
+        fxCtx.globalAlpha = 0.9;
+        fxCtx.fillStyle = c.color;
+        fxCtx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+        fxCtx.restore();
+      }
+
+      fxCtx.globalAlpha = 1;
+      requestAnimationFrame(animateFx);
+    }
+
+    /* =====================================================================
+       3. WEB AUDIO API SOFT MUSIC-BOX MELODY
+       ===================================================================== */
+    let audioCtx = null;
+    let isMusicPlaying = false;
+    let musicLoopTimer = null;
+
+    // Gentle "Happy Birthday" music-box notes [frequency in Hz, duration in beats]
+    const melodyNotes = [
+      [392.0, 0.75], [392.0, 0.25], [440.0, 1.0], [392.0, 1.0], [523.25, 1.0], [493.88, 2.0],
+      [392.0, 0.75], [392.0, 0.25], [440.0, 1.0], [392.0, 1.0], [587.33, 1.0], [523.25, 2.0],
+      [392.0, 0.75], [392.0, 0.25], [783.99, 1.0], [659.25, 1.0], [523.25, 1.0], [493.88, 1.0], [440.0, 1.5],
+      [698.46, 0.75], [698.46, 0.25], [659.25, 1.0], [523.25, 1.0], [587.33, 1.0], [523.25, 2.2],
+    ];
+
+    function playMusicBoxNote(freq, startTime, duration) {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, startTime);
+
+      // Soft bell-like envelope
+      gain.gain.setValueAtTime(0.0001, startTime);
+      gain.gain.exponentialRampToValueAtTime(0.065, startTime + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration + 0.45);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(startTime);
+      osc.stop(startTime + duration + 0.5);
+    }
+
+    function scheduleMelodyLoop() {
+      if (!isMusicPlaying || !audioCtx) return;
+      const beatSec = 0.46;
+      let cursor = audioCtx.currentTime + 0.08;
+
+      for (const [freq, beats] of melodyNotes) {
+        playMusicBoxNote(freq, cursor, beats * beatSec);
+        cursor += beats * beatSec;
+      }
+
+      const totalMs = (cursor - audioCtx.currentTime + 1.4) * 1000;
+      musicLoopTimer = setTimeout(scheduleMelodyLoop, totalMs);
+    }
+
+    function startMusicBox() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        isMusicPlaying = true;
+        updateAudioButtonUI();
+        scheduleMelodyLoop();
+      } catch (err) {
+        // Gracefully ignore if browser restricts audio
+        console.warn('Audio unavailable:', err);
+      }
+    }
+
+    function stopMusicBox() {
+      isMusicPlaying = false;
+      clearTimeout(musicLoopTimer);
+      if (audioCtx && audioCtx.state === 'running') {
+        audioCtx.suspend();
+      }
+      updateAudioButtonUI();
+    }
+
+    function updateAudioButtonUI() {
+      const btn = document.getElementById('audioToggleBtn');
+      const icon = document.getElementById('audioIcon');
+      const label = document.getElementById('audioLabel');
+      if (isMusicPlaying) {
+        icon.textContent = '🎵';
+        label.textContent = 'Music On';
+        btn.classList.add('audio-pulse');
+      } else {
+        icon.textContent = '🔇';
+        label.textContent = 'Music Off';
+        btn.classList.remove('audio-pulse');
+      }
+    }
+
+    document.getElementById('audioToggleBtn').addEventListener('click', () => {
+      if (isMusicPlaying) {
+        stopMusicBox();
+      } else {
+        startMusicBox();
+      }
+    });
+
+    /* =====================================================================
+       4. STAGE 1 -> STAGE 2 TRANSITION & KINETIC TYPOGRAPHY
+       ===================================================================== */
+    function buildKineticHeadline() {
+      const headline = document.getElementById('kineticHeadline');
+      const lines = ['Happy Birthday,', 'Divya!'];
+      headline.innerHTML = '';
+
+      lines.forEach((line, lineIdx) => {
+        const lineWrap = document.createElement('span');
+        lineWrap.className = 'block';
+        if (lineIdx === 1) {
+          lineWrap.classList.add('mt-1');
+        }
+
+        [...line].forEach((char) => {
+          const span = document.createElement('span');
+          span.className = 'kinetic-char ' + (lineIdx === 1 ? 'gold-shimmer-text' : 'text-white');
+          span.textContent = char === ' ' ? '\u00A0' : char;
+          lineWrap.appendChild(span);
+        });
+
+        headline.appendChild(lineWrap);
+      });
+    }
+
+    function animateKineticHeadline() {
+      const chars = document.querySelectorAll('#kineticHeadline .kinetic-char');
+      chars.forEach((ch, idx) => {
+        setTimeout(() => {
+          ch.classList.add('revealed');
+        }, 280 + idx * 48);
+      });
+    }
+
+    document.getElementById('openSurpriseBtn').addEventListener('click', () => {
+      const overlay = document.getElementById('entryOverlay');
+      const main = document.getElementById('mainContent');
+      const audioBtn = document.getElementById('audioToggleBtn');
+
+      // Split curtains & zoom-fade card
+      overlay.classList.add('opened');
+      main.classList.remove('opacity-0');
+      audioBtn.classList.remove('hidden');
+      audioBtn.classList.add('inline-flex');
+
+      // Immediate fireworks, golden confetti, and soft music box
+      launchFireworksBurst(5);
+      launchConfetti(90);
+      startMusicBox();
+      animateKineticHeadline();
+
+      setTimeout(() => {
+        overlay.classList.add('hidden-completely');
+      }, 1300);
+    });
+
+    /* =====================================================================
+       5. SCROLL REVEALS & LETTER LINE-BY-LINE REVEAL
+       ===================================================================== */
+    function initScrollObservers() {
+      const sectionObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              sectionObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+
+      document.querySelectorAll('.reveal-section').forEach((el) => sectionObserver.observe(el));
+
+      // Staggered letter lines observer
+      const letterSection = document.getElementById('letterSection');
+      const letterObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const lines = letterSection.querySelectorAll('.letter-line');
+              lines.forEach((line, idx) => {
+                setTimeout(() => {
+                  line.classList.add('show-line');
+                }, idx * 320);
+              });
+              letterObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+      letterObserver.observe(letterSection);
+    }
+
+    /* =====================================================================
+       6. 3D HOVER / TAP-TILT BOARDING PASS
+       ===================================================================== */
+    function initBoardingPassTilt() {
+      const card = document.getElementById('boardingPass');
+      if (!card) return;
+
+      function applyTilt(clientX, clientY) {
+        const rect = card.getBoundingClientRect();
+        const x = (clientX - rect.left) / rect.width;
+        const y = (clientY - rect.top) / rect.height;
+        const rotateY = (x - 0.5) * 14;
+        const rotateX = (0.5 - y) * 12;
+
+        card.style.setProperty('--glare-x', `${x * 100}%`);
+        card.style.setProperty('--glare-y', `${y * 100}%`);
+        card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.015)`;
+      }
+
+      function resetTilt() {
+        card.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+      }
+
+      card.addEventListener('mousemove', (e) => applyTilt(e.clientX, e.clientY));
+      card.addEventListener('mouseleave', resetTilt);
+
+      // Mobile tap-tilt feedback
+      card.addEventListener(
+        'touchstart',
+        (e) => {
+          if (e.touches && e.touches[0]) {
+            applyTilt(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        },
+        { passive: true }
+      );
+      card.addEventListener('touchend', () => setTimeout(resetTilt, 450));
+    }
+
+    /* =====================================================================
+       7. INTERACTIVE 3D FLIP CARDS (TAP + KEYBOARD ACCESSIBLE)
+       ===================================================================== */
+    function initFlipCards() {
+      document.querySelectorAll('.flip-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          card.classList.toggle('is-flipped');
+        });
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            card.classList.toggle('is-flipped');
+          }
+        });
+      });
+    }
+
+    /* =====================================================================
+       8. STAGE 6: INTERACTIVE BIRTHDAY CAKE & GRAND FINALE
+       ===================================================================== */
+    let candlesBlown = false;
+    const cakeContainer = document.getElementById('cakeContainer');
+    const blowBtn = document.getElementById('blowCandlesBtn');
+    const wishMessage = document.getElementById('wishMessage');
+    const moreFireworksBtn = document.getElementById('moreFireworksBtn');
+
+    blowBtn.addEventListener('click', () => {
+      if (!candlesBlown) {
+        candlesBlown = true;
+        cakeContainer.classList.add('candles-out');
+
+        // Reveal glowing wish message
+        wishMessage.style.maxHeight = '160px';
+        wishMessage.style.opacity = '1';
+
+        // Grand finale fireworks & confetti rain
+        launchFireworksBurst(9);
+        launchConfetti(140);
+
+        blowBtn.innerHTML = '<span>Relight Candles</span><span>🕯️</span>';
+      } else {
+        candlesBlown = false;
+        cakeContainer.classList.remove('candles-out');
+        wishMessage.style.maxHeight = '0px';
+        wishMessage.style.opacity = '0';
+        blowBtn.innerHTML = '<span>Make a Wish &amp; Blow Out Candles</span><span>🎂</span>';
+      }
+    });
+
+    moreFireworksBtn.addEventListener('click', () => {
+      launchFireworksBurst(6);
+      launchConfetti(60);
+    });
+
+    /* =====================================================================
+       9. INITIALIZATION ON WINDOW LOAD
+       ===================================================================== */
+    window.addEventListener('resize', () => {
+      resizeStarCanvas();
+      resizeFxCanvas();
+    });
+
+    window.onload = function () {
+      resizeStarCanvas();
+      resizeFxCanvas();
+      buildKineticHeadline();
+      initScrollObservers();
+      initBoardingPassTilt();
+      initFlipCards();
+      requestAnimationFrame(animateStars);
+      requestAnimationFrame(animateFx);
+    };
+  </script>
+</body>
+</html>
